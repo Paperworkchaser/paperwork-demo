@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Paperwork Chaser demo</title>
+<meta name="claude:search" content="A sample demo of a W-9 and insurance certificate reminder tool for small contractors and property managers. Press buttons to see reminders drafted and files arrive. All data is made up.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2b24;--line:#ddd9cf;--go:#1f6f4a;--warn:#a4491c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121714;--card:#1b231e;--ink:#e8ede9;--line:#33403a;--go:#5ec795;--warn:#f0a06c}}
+:root[data-theme=dark]{--bg:#121714;--card:#1b231e;--ink:#e8ede9;--line:#33403a;--go:#5ec795;--warn:#f0a06c}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:1.25rem}
+section,li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.6rem 0}ul{list-style:none;padding:0}
+b.ok{color:var(--go)}b.no{color:var(--warn)}button{font:inherit;padding:.6rem 1rem;margin:0 .4rem .4rem 0;border-radius:8px;border:1px solid var(--go);background:var(--go);color:var(--bg)}pre{white-space:pre-wrap;font:inherit;margin:0}</style></head><body><main>
+<h1>Still chasing subs for W-9s and insurance certificates?</h1>
+<p>One list shows who’s missing what. The reminders write themselves. 1099s for 2026 are due <strong>February 1, 2027</strong>.</p>
+<p><button id="run">1. Run today’s check</button><button id="reply">2. A sub replies</button><button id="reset">Start over</button></p>
+<p id="sum" aria-live="polite"></p><ul id="list"></ul><section id="mail" hidden><pre id="draft"></pre></section>
+<section><h2>Price</h2><p><strong>14 days free.</strong> Keep it: $99 setup, then $15 a month. Cancel any time.</p>
+<p>It runs in your own Google Sheet and Gmail, so your files stay with you. It tracks what’s in and what’s expiring; it doesn’t judge whether coverage is adequate.</p>
+<p>Interested? Reply to the email that sent you here.</p></section><p><small>Demo with made-up data. Nothing is sent.</small></p></main>
+<script>
+const start=()=>[['Ace Drywall',['W-9','insurance certificate']],['Brite Electric',['renewed certificate (expires in 12 days)']],['Cedar Roofing',[]],['Dune Plumbing',['W-9']]].map(([n,need])=>({n,need,s:need.length?'Missing: '+need.join(' + '):'Complete'}));
+let subs=start();const $=i=>document.getElementById(i);
+function draw(){$('list').replaceChildren(...subs.map(x=>{const li=document.createElement('li'),b=document.createElement('b');b.className=x.need.length?'no':'ok';b.textContent=x.s;li.append(x.n,document.createElement('br'),b);return li}));
+const left=subs.filter(x=>x.need.length).length;$('sum').textContent=left?left+' of 4 still need something.':'All 4 complete.';}
+$('run').onclick=()=>{const open=subs.filter(x=>x.need.length);open.forEach(x=>x.s='Reminder ready: '+x.need.join(' + '));$('mail').hidden=!open.length;
+if(open.length)$('draft').textContent='Sample reminder\n\nHi '+open[0].n+',\n\nCould you reply with your '+open[0].need.join(' and ')+'? It keeps our records current.\n\nThank you';draw()};
+$('reply').onclick=()=>{const x=subs.find(y=>y.need.length);if(x){x.need=[];x.s='File arrived, confirmed by you'}$('mail').hidden=true;draw()};
+$('reset').onclick=()=>{subs=start();$('mail').hidden=true;draw()};draw();
+</script></body></html>
